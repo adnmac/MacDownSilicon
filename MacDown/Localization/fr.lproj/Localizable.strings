@@ -143,7 +143,7 @@
 
 /* MacDownSilicon: update checker */
 "A new version of MacDownSilicon is available." = "Une nouvelle version de MacDownSilicon est disponible.";
-"%@ is available on GitHub. Download it, then replace MacDown in your Applications folder." = "%@ est disponible sur GitHub. Téléchargez-la, puis remplacez MacDown dans votre dossier Applications.";
+"%@ is available on GitHub. Download it, then replace MacDownSilicon in your Applications folder." = "%@ est disponible sur GitHub. Téléchargez-la, puis remplacez MacDownSilicon dans votre dossier Applications.";
 "Download" = "Télécharger";
 "Later" = "Plus tard";
 "Skip This Version" = "Ignorer cette version";

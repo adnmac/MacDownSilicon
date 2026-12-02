@@ -140,8 +140,8 @@ static NSString * const kMPSkippedReleaseKey = @"MDSSkippedReleaseNumber";
         @"A new version of MacDownSilicon is available.",
         @"Update alert title");
     alert.informativeText = [NSString stringWithFormat:NSLocalizedString(
-        @"%@ is available on GitHub. Download it, then replace MacDown in "
-        @"your Applications folder.", @"Update alert body"), name];
+        @"%@ is available on GitHub. Download it, then replace MacDownSilicon "
+        @"in your Applications folder.", @"Update alert body"), name];
     [alert addButtonWithTitle:NSLocalizedString(@"Download",
                                                 @"Update alert button")];
     [alert addButtonWithTitle:NSLocalizedString(@"Later",

@@ -12,6 +12,7 @@ Ce dépôt est une copie de ce projet, avec son historique complet, et n'ajoute 
 
 - **Sparkle retiré** : la version 1.18.1 utilisée par MacDown n'existait qu'en binaire Intel (x86_64), et son canal de mises à jour ne propose que la version Intel. Il est remplacé par une vérification des releases de ce dépôt GitHub (voir plus bas).
 - **Version minimale de macOS : 10.8 → 12.0**, le minimum accepté par les versions récentes d'Xcode (Podfile et projet Xcode).
+- **App renommée `MacDownSilicon.app`** (nom et menus). L'identifiant `com.uranusjr.macdown` et le dossier de données `~/Library/Application Support/MacDown` sont conservés : les réglages d'une installation MacDown existante sont repris, et l'outil en ligne de commande `macdown` fonctionne toujours. Conséquence : ne gardez pas MacDown et MacDownSilicon installés en même temps.
 - **Correction d'un plantage au démarrage** dans `MPToolbarController.m` : la construction de la barre d'outils lisait au-delà de la fin de tableaux C (dont un tableau vide). Sur Intel l'erreur passait inaperçue ; sur Apple Silicon l'app plantait à l'ouverture de chaque fenêtre.
 
 ## Compiler
@@ -24,7 +25,7 @@ cd MacDownSilicon
 ./build-silicon.sh
 ```
 
-L'application compilée se trouve ensuite dans `build/Build/Products/Release/MacDown.app`.
+L'application compilée se trouve ensuite dans `build/Build/Products/Release/MacDownSilicon.app`.
 
 ## Mises à jour
 
@@ -35,7 +36,7 @@ Sparkle et le canal de mises à jour officiel de MacDown (qui ne propose que la 
 ### Publier une nouvelle version
 
 1. Augmenter `MDSReleaseNumber` dans `MacDown/MacDown-Info.plist` (2, 3, 4…).
-2. Compiler avec `./build-silicon.sh`, zipper `MacDown.app`.
+2. Compiler avec `./build-silicon.sh`, zipper `MacDownSilicon.app`.
 3. Créer la release GitHub avec un tag qui se termine par `-silicon.N`, où N est ce même numéro (par exemple `v0.8.0-silicon.3`).
 
 L'app compare son `MDSReleaseNumber` au plus grand N trouvé dans les tags des releases (un tag sans `-silicon.N` compte pour 1).

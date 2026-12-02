@@ -8,7 +8,7 @@
 "1gz-YB-DZE.title" = "Helskärmsläge";
 
 /* Class = "NSMenuItem"; title = "MacDown"; ObjectID = "1Xt-HY-uBw"; */
-"1Xt-HY-uBw.title" = "MacDown";
+"1Xt-HY-uBw.title" = "MacDownSilicon";
 
 /* Class = "NSMenu"; title = "Spelling"; ObjectID = "3IN-sU-3Bg"; */
 "3IN-sU-3Bg.title" = "Stavning";
@@ -20,10 +20,10 @@
 "4EN-yA-p0u.title" = "Sök";
 
 /* Class = "NSMenuItem"; title = "Quit MacDown"; ObjectID = "4sb-4s-VLi"; */
-"4sb-4s-VLi.title" = "Avsluta MacDown";
+"4sb-4s-VLi.title" = "Avsluta MacDownSilicon";
 
 /* Class = "NSMenuItem"; title = "About MacDown"; ObjectID = "5kV-Vb-QxS"; */
-"5kV-Vb-QxS.title" = "Om MacDown";
+"5kV-Vb-QxS.title" = "Om MacDownSilicon";
 
 /* Class = "NSMenuItem"; title = "Export"; ObjectID = "5mp-ev-1el"; */
 "5mp-ev-1el.title" = "Exportera";
@@ -149,7 +149,7 @@
 "oas-Oc-fiZ.title" = "Öppna senaste";
 
 /* Class = "NSMenuItem"; title = "Hide MacDown"; ObjectID = "Olw-nP-bQN"; */
-"Olw-nP-bQN.title" = "Göm MacDown";
+"Olw-nP-bQN.title" = "Göm MacDownSilicon";
 
 /* Class = "NSMenuItem"; title = "Find Previous"; ObjectID = "OwM-mh-QMV"; */
 "OwM-mh-QMV.title" = "Sök föregående";
@@ -191,7 +191,7 @@
 "ugx-EN-xKu.title" = "MacDown hjälp";
 
 /* Class = "NSMenu"; title = "MacDown"; ObjectID = "uQy-DD-JDr"; */
-"uQy-DD-JDr.title" = "MacDown";
+"uQy-DD-JDr.title" = "MacDownSilicon";
 
 /* Class = "NSMenuItem"; title = "Cut"; ObjectID = "uRl-iY-unG"; */
 "uRl-iY-unG.title" = "Klipp ut";

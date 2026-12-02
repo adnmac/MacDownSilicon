@@ -12,4 +12,4 @@ xcodebuild -workspace MacDown.xcworkspace -scheme MacDown -configuration Release
   -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
   CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
 
-echo "OK : build/Build/Products/Release/MacDown.app"
+echo "OK : build/Build/Products/Release/MacDownSilicon.app"
