@@ -1,3 +1,39 @@
+# MacDownSilicon
+
+Portage de **[MacDown](https://github.com/MacDownApp/macdown)** pour les Mac à puce Apple Silicon (M1, M2, M3, M4…), compilé en arm64 natif, sans Rosetta.
+
+## Crédits
+
+MacDown a été créé par **Tzu-ping Chung** ([@uranusjr](https://github.com/uranusjr)) et est maintenu par ses contributeurs dans le dépôt d'origine : **https://github.com/MacDownApp/macdown**. Tout le mérite de l'application lui revient, ainsi qu'à la communauté MacDown. MacDown s'inspire lui-même de [Mou](http://mouapp.com), de Chen Luo.
+
+Ce dépôt est une copie de ce projet, avec son historique complet, et n'ajoute que les modifications nécessaires pour qu'il fonctionne sur Apple Silicon. Il est distribué sous la même [licence MIT](LICENSE), dont la mention de copyright d'origine est conservée.
+
+## Modifications par rapport au dépôt d'origine
+
+- **Sparkle 1.18.1 → 1.27.3** : l'ancienne version n'existait qu'en binaire Intel (x86_64) ; la 1.27 est universelle.
+- **Version minimale de macOS : 10.8 → 12.0**, le minimum accepté par les versions récentes d'Xcode (Podfile et projet Xcode).
+- **Correction d'un plantage au démarrage** dans `MPToolbarController.m` : la construction de la barre d'outils lisait au-delà de la fin de tableaux C (dont un tableau vide). Sur Intel l'erreur passait inaperçue ; sur Apple Silicon l'app plantait à l'ouverture de chaque fenêtre.
+
+## Compiler
+
+Prérequis : Xcode et CocoaPods (`brew install cocoapods`).
+
+```bash
+git clone --recursive https://github.com/adnmac/MacDownSilicon.git
+cd MacDownSilicon
+./build-silicon.sh
+```
+
+L'application compilée se trouve ensuite dans `build/Build/Products/Release/MacDown.app`.
+
+## Mises à jour automatiques
+
+L'app consulte toujours le canal de mises à jour officiel de MacDown, qui ne propose que la version Intel. Refusez ces mises à jour, sinon elles remplaceront la version Apple Silicon.
+
+---
+
+*Ci-dessous, le README d'origine de MacDown.*
+
 # MacDown
 
 [![](https://img.shields.io/github/release/MacDownApp/macdown.svg)](http://macdown.uranusjr.com/download/latest/)

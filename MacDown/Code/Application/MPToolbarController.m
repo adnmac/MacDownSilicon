@@ -133,8 +133,12 @@ static CGFloat itemWidth = 37;
     NSMutableArray *defaultItemIdentifiers = [NSMutableArray new];
     
     // Add space after the specified toolbar item indices
-    int spaceAfterIndices[] = {}; // No space in the default set
-    int flexibleSpaceAfterIndices[] = {2, 3, 5, 7, 11};
+    // Bounds-checked: the original empty C array was read out of bounds,
+    // which crashes on Apple Silicon.
+    const int spaceAfterIndices[] = {-1}; // No space in the default set
+    const int spaceCount = 0;
+    const int flexibleSpaceAfterIndices[] = {2, 3, 5, 7, 11};
+    const int flexibleSpaceCount = sizeof(flexibleSpaceAfterIndices) / sizeof(int);
     int i = 0;
     int j = 0;
     int k = 0;
@@ -150,13 +154,13 @@ static CGFloat itemWidth = 37;
             [defaultItemIdentifiers addObject:itemIdentifier];
         }
         
-        if (i == spaceAfterIndices[j])
+        if (j < spaceCount && i == spaceAfterIndices[j])
         {
             [defaultItemIdentifiers addObject:NSToolbarSpaceItemIdentifier];
             j++;
         }
         
-        if (i == flexibleSpaceAfterIndices[k])
+        if (k < flexibleSpaceCount && i == flexibleSpaceAfterIndices[k])
         {
             [defaultItemIdentifiers addObject:NSToolbarFlexibleSpaceItemIdentifier];
             k++;
