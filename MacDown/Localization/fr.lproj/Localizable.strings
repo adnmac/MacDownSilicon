@@ -140,3 +140,14 @@
 /* (No Comment) */
 "WORDS_PLURAL_STRING" = "%@ mot;%@ mots";
 
+
+/* MacDownSilicon: update checker */
+"A new version of MacDownSilicon is available." = "Une nouvelle version de MacDownSilicon est disponible.";
+"%@ is available on GitHub. Download it, then replace MacDown in your Applications folder." = "%@ est disponible sur GitHub. Téléchargez-la, puis remplacez MacDown dans votre dossier Applications.";
+"Download" = "Télécharger";
+"Later" = "Plus tard";
+"Skip This Version" = "Ignorer cette version";
+"You’re up to date!" = "Vous êtes à jour !";
+"No newer version of MacDownSilicon is available on GitHub." = "Aucune version plus récente de MacDownSilicon n’est disponible sur GitHub.";
+"Could not check for updates." = "Impossible de rechercher les mises à jour.";
+"GitHub could not be reached. Check your connection and try again." = "GitHub est injoignable. Vérifiez votre connexion et réessayez.";

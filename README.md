@@ -10,7 +10,7 @@ Ce dépôt est une copie de ce projet, avec son historique complet, et n'ajoute 
 
 ## Modifications par rapport au dépôt d'origine
 
-- **Sparkle 1.18.1 → 1.27.3** : l'ancienne version n'existait qu'en binaire Intel (x86_64) ; la 1.27 est universelle.
+- **Sparkle retiré** : la version 1.18.1 utilisée par MacDown n'existait qu'en binaire Intel (x86_64), et son canal de mises à jour ne propose que la version Intel. Il est remplacé par une vérification des releases de ce dépôt GitHub (voir plus bas).
 - **Version minimale de macOS : 10.8 → 12.0**, le minimum accepté par les versions récentes d'Xcode (Podfile et projet Xcode).
 - **Correction d'un plantage au démarrage** dans `MPToolbarController.m` : la construction de la barre d'outils lisait au-delà de la fin de tableaux C (dont un tableau vide). Sur Intel l'erreur passait inaperçue ; sur Apple Silicon l'app plantait à l'ouverture de chaque fenêtre.
 
@@ -26,9 +26,19 @@ cd MacDownSilicon
 
 L'application compilée se trouve ensuite dans `build/Build/Products/Release/MacDown.app`.
 
-## Mises à jour automatiques
+## Mises à jour
 
-L'app consulte toujours le canal de mises à jour officiel de MacDown, qui ne propose que la version Intel. Refusez ces mises à jour, sinon elles remplaceront la version Apple Silicon.
+Au démarrage, l'app interroge les [releases GitHub de MacDownSilicon](https://github.com/adnmac/MacDownSilicon/releases) et affiche une alerte si une version plus récente existe (boutons **Télécharger**, **Plus tard**, **Ignorer cette version**). Le menu **MacDown → Vérifier les mises à jour** lance la même vérification à la demande. La case « inclure les préversions » des réglages est respectée.
+
+Sparkle et le canal de mises à jour officiel de MacDown (qui ne propose que la version Intel) ont été retirés.
+
+### Publier une nouvelle version
+
+1. Augmenter `MDSReleaseNumber` dans `MacDown/MacDown-Info.plist` (2, 3, 4…).
+2. Compiler avec `./build-silicon.sh`, zipper `MacDown.app`.
+3. Créer la release GitHub avec un tag qui se termine par `-silicon.N`, où N est ce même numéro (par exemple `v0.8.0-silicon.3`).
+
+L'app compare son `MDSReleaseNumber` au plus grand N trouvé dans les tags des releases (un tag sans `-silicon.N` compte pour 1).
 
 ---
 

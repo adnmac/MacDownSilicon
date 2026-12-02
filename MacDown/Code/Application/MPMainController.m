@@ -8,7 +8,7 @@
 
 #import "MPMainController.h"
 #import <MASPreferences/MASPreferencesWindowController.h>
-#import <Sparkle/SUUpdater.h>
+#import "MPUpdateChecker.h"
 #import "MPGlobals.h"
 #import "MPUtilities.h"
 #import "NSDocumentController+Document.h"
@@ -93,6 +93,7 @@ NS_INLINE void treat()
 
 @interface MPMainController ()
 @property (readonly) NSWindowController *preferencesWindowController;
+@property (strong) MPUpdateChecker *updateChecker;
 @end
 
 
@@ -121,6 +122,12 @@ NS_INLINE void treat()
         setEventHandler:self
             andSelector:@selector(openUrlSchemeAppleEvent:withReplyEvent:)
           forEventClass:kInternetEventClass andEventID:kAEGetURL];
+
+    // MacDownSilicon: look for a newer release on GitHub at launch.
+    self.updateChecker = [[MPUpdateChecker alloc] init];
+    self.updateChecker.includesPreReleases =
+        self.preferences.updateIncludesPreReleases;
+    [self.updateChecker checkForUpdatesInteractively:NO];
 }
 
 // Open a file from a browser with url of the form :
@@ -260,13 +267,15 @@ NS_INLINE void treat()
 }
 
 
-#pragma mark - SUUpdaterDelegate
+#pragma mark - Updates
 
-- (NSString *)feedURLStringForUpdater:(SUUpdater *)updater
+- (IBAction)checkForUpdates:(id)sender
 {
-    if (self.preferences.updateIncludesPreReleases)
-        return [NSBundle mainBundle].infoDictionary[@"SUBetaFeedURL"];
-    return [NSBundle mainBundle].infoDictionary[@"SUFeedURL"];
+    if (!self.updateChecker)
+        self.updateChecker = [[MPUpdateChecker alloc] init];
+    self.updateChecker.includesPreReleases =
+        self.preferences.updateIncludesPreReleases;
+    [self.updateChecker checkForUpdatesInteractively:YES];
 }
 
 
